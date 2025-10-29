@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Método Corpo em Forma</title>
+
+  <!-- Fonte moderna -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    header {
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      margin-top: 10px;
+      color: #e0e0e0;
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .hero img {
+      max-width: 300px;
+      margin-bottom: 30px;
+      border-radius: 10px;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero h2 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      max-width: 600px;
+      font-size: 1.1rem;
+      line-height: 1.6;
+      color: #f2f2f2;
+    }
+
+    .btn {
+      margin-top: 30px;
+      background: #fff;
+      color: #2575fc;
+      padding: 15px 30px;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+      display: inline-block;
+    }
+
+    .btn:hover {
+      background: #2575fc;
+      color: #fff;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    section {
+      padding: 60px 20px;
+      text-align: center;
+      background: #fff;
+      color: #333;
+    }
+
+    section h3 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+
+    section p {
+      max-width: 700px;
+      margin: 0 auto;
+      font-size: 1.1rem;
+      line-height: 1.7;
+    }
+
+    .benefits {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .benefit-box {
+      background: #f4f4f4;
+      padding: 30px;
+      border-radius: 10px;
+      transition: 0.3s;
+    }
+
+    .benefit-box:hover {
+      background: #e8f0fe;
+      transform: translateY(-5px);
+    }
+
+    /* Depoimentos */
+    .testimonials {
+      background: #f9f9f9;
+      color: #333;
+      padding: 60px 20px;
+    }
+
+    .testimonials h3 {
+      font-size: 2rem;
+      margin-bottom: 40px;
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    .testimonial {
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .testimonial p {
+      font-style: italic;
+      margin-bottom: 15px;
+    }
+
+    .testimonial strong {
+      display: block;
+      color: #2575fc;
+      font-weight: 600;
+    }
+
+    /* Garantia */
+    .garantia {
+      background: #2575fc;
+      color: #fff;
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .garantia h3 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+
+    .garantia p {
+      max-width: 600px;
+      margin: 0 auto 20px;
+      line-height: 1.6;
+    }
+
+    /* Formulário */
+    .form-section {
+      background: #fff;
+      color: #333;
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    form {
+      max-width: 400px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    input {
+      padding: 12px;
+      border: 2px solid #2575fc;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+
+    input[type="submit"] {
+      background: #2575fc;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    input[type="submit"]:hover {
+      background: #6a11cb;
+    }
+
+    footer {
+      background: #111;
+      color: #aaa;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9rem;
+    }
+
+    /* Animações */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Método Corpo em Forma</h1>
+    <p>Transforme seu corpo sem sair de casa — treinos rápidos e resultados reais.</p>
+  </header>
+
+  <div class="hero fade-in">
+    <img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=600&q=80" alt="Treino em casa" />
+    <h2>Alcance o corpo dos seus sonhos com apenas 20 minutos por dia</h2>
+    <p>Com o <strong>Método Corpo em Forma</strong>, você vai queimar gordura, tonificar músculos e ganhar energia — tudo isso com treinos simples, sem precisar de academia.</p>
+    <a href="#comprar" class="btn">Quero Começar Agora</a>
+  </div>
+
+  <section id="beneficios" class="fade-in">
+    <h3>O que você vai conquistar</h3>
+    <div class="benefits">
+      <div class="benefit-box">
+        <h4>🔥 Queima de gordura</h4>
+        <p>Treinos curtos e intensos que aceleram o metabolismo e queimam gordura mesmo após o treino.</p>
+      </div>
+      <div class="benefit-box">
+        <h4>💪 Ganho de força</h4>
+        <p>Exercícios progressivos que fortalecem seu corpo e melhoram sua disposição diária.</p>
+      </div>
+      <div class="benefit-box">
+        <h4>🕒 Resultados rápidos</h4>
+        <p>Com apenas 20 minutos por dia, em 4 semanas você verá uma mudança visível no espelho.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="testimonials fade-in">
+    <h3>Depoimentos Reais</h3>
+    <div class="testimonial-grid">
+      <div class="testimonial">
+        <p>"Em apenas 3 semanas já perdi 5kg e ganhei muita disposição. Nunca imaginei que treinar em casa fosse tão eficiente!"</p>
+        <strong>— Ana Souza</strong>
+      </div>
+      <div class="testimonial">
+        <p>"O programa é super fácil de seguir e os resultados vieram rápido. Recomendo pra todo mundo!"</p>
+        <strong>— Lucas Andrade</strong>
+      </div>
+      <div class="testimonial">
+        <p>"Adorei os treinos curtos! Consigo fazer até nos intervalos do trabalho e me sinto muito melhor."</p>
+        <strong>— Carla Mendes</strong>
+      </div>
+    </div>
+  </section>
+
+  <section class="garantia fade-in">
+    <h3>Garantia Total de 7 Dias</h3>
+    <p>Se em até 7 dias você não estiver satisfeito com o programa, devolvemos 100% do seu dinheiro. Sem perguntas, sem burocracia.</p>
+    <a href="#comprar" class="btn">Quero Garantir Minha Vaga</a>
+  </section>
+
+  <section class="form-section fade-in">
+    <h3>Quer receber dicas exclusivas?</h3>
+    <p>Cadastre seu e-mail e receba gratuitamente conteúdos e treinos semanais.</p>
+    <form onsubmit="alert('Cadastro realizado com sucesso!'); return false;">
+      <input type="text" placeholder="Seu nome" required />
+      <input type="email" placeholder="Seu e-mail" required />
+      <input type="submit" value="Cadastrar" />
+    </form>
+  </section>
+
+  <section id="comprar" style="background:#2575fc; color:#fff;" class="fade-in">
+    <h3>Comece hoje mesmo</h3>
+    <p>Garanta acesso completo ao programa e transforme seu corpo de forma saudável e duradoura.</p>
+    <a href="https://wa.me/5581999999999" target="_blank" class="btn" style="background:#fff; color:#2575fc;">Comprar Agora via WhatsApp</a>
+  </section>
+
+  <footer>
+    <p>© 2025 Método Corpo em Forma — Todos os direitos reservados.</p>
+  </footer>
+
+  <script>
+    // Animações de entrada ao rolar a página
+    const elements = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    });
+    elements.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
